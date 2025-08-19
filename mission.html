@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2週間ミッションカレンダー</title>
+<style>
+  body { font-family: sans-serif; background: #f0f8ff; padding: 20px; }
+  h1 { color: #1e90ff; text-align: center; }
+  .day { border: 1px solid #1e90ff; padding: 10px; margin-bottom: 10px; border-radius: 8px; background: #ffffff; }
+  h2 { margin: 0 0 5px 0; color: #ff4500; }
+  ul { list-style: none; padding: 0; }
+  li { margin: 3px 0; }
+  input[type="checkbox"] { margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<h1>🎯 2週間ミッションカレンダー</h1>
+
+<div id="calendar"></div>
+
+<script>
+const dailyTasks = [
+  {name: "漢字ノート", min:1, max:2},
+  {name: "数学ワーク", min:2, max:3},
+  {name: "英語単語帳", min:10, max:15},
+  {name: "理科復習", min:1, max:1},
+  {name: "社会復習", min:1, max:1},
+  {name: "ドッキリ任務", min:1, max:1}
+];
+
+const weeklyTasks = [
+  "週末まとめテスト",
+  "ドッキリ本番",
+  "復習タイム90分"
+];
+
+function getRandomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function generateDayMissions(dayNumber) {
+  const dayDiv = document.createElement("div");
+  dayDiv.className = "day";
+  const title = document.createElement("h2");
+  title.textContent = `Day ${dayNumber}`;
+  dayDiv.appendChild(title);
+
+  const ul = document.createElement("ul");
+  dailyTasks.forEach(task => {
+    const li = document.createElement("li");
+    const qty = getRandomInt(task.min, task.max);
+    li.innerHTML = `<input type="checkbox">${task.name} × ${qty}`;
+    ul.appendChild(li);
+  });
+  dayDiv.appendChild(ul);
+
+  const weeklyUl = document.createElement("ul");
+  weeklyTasks.forEach(task => {
+    if (Math.random() < 0.5) { // ランダムで出すかどうか
+      const li = document.createElement("li");
+      li.innerHTML = `<input type="checkbox">${task}`;
+      weeklyUl.appendChild(li);
+    }
+  });
+  dayDiv.appendChild(weeklyUl);
+
+  return dayDiv;
+}
+
+// 2週間分作成
+const calendarDiv = document.getElementById("calendar");
+for(let i = 1; i <= 14; i++){
+  const dayMissions = generateDayMissions(i);
+  calendarDiv.appendChild(dayMissions);
+}
+</script>
+
+</body>
+</html>
